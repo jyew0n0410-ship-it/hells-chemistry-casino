@@ -1,5 +1,6 @@
 
 import {NextResponse} from "next/server";
+import {sql} from "@vercel/postgres";
 import {ensureSchema} from "@/lib/db";
 export async function GET(req,{params}){const{id}=params;const token=new URL(req.url).searchParams.get("token");
 if(!token)return NextResponse.json({error:"접근 토큰이 필요합니다."},{status:401});

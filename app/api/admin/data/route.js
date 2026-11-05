@@ -1,5 +1,6 @@
 
 import {NextResponse} from "next/server";
+import {sql} from "@vercel/postgres";
 import {ensureSchema} from "@/lib/db";
 export async function GET(req){const pin=new URL(req.url).searchParams.get("pin");
 if(pin!==process.env.ADMIN_PIN)return NextResponse.json({error:"관리자 권한이 필요합니다."},{status:401});

@@ -1,5 +1,6 @@
 
 import {NextResponse} from "next/server";
+import {sql} from "@vercel/postgres";
 import {ensureSchema} from "@/lib/db";
 export async function GET(req){const url=new URL(req.url);const game=Number(url.searchParams.get("game"));const pin=url.searchParams.get("pin");const playerId=url.searchParams.get("playerId")||"";
 if(![1,2,3,4].includes(game)||pin!==process.env[`BOOTH_PIN_${game}`])return NextResponse.json({error:"권한이 없습니다."},{status:401});

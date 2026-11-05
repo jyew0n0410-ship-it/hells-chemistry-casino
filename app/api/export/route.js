@@ -1,5 +1,6 @@
 
 import {NextResponse} from "next/server";
+import {sql} from "@vercel/postgres";
 import {ensureSchema} from "@/lib/db";
 function csv(rows){return rows.map(r=>r.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(",")).join("\n");}
 export async function GET(req){const url=new URL(req.url);const pin=url.searchParams.get("pin");const kind=url.searchParams.get("kind");

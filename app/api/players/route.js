@@ -1,5 +1,6 @@
 
 import {NextResponse} from "next/server";
+import {sql} from "@vercel/postgres";
 import {ensureSchema,makeToken,log} from "@/lib/db";
 export async function POST(req){const{pin,mode,playerId,count}=await req.json();
 if(pin!==process.env.ADMIN_PIN)return NextResponse.json({error:"관리자 PIN이 올바르지 않습니다."},{status:401});

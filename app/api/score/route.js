@@ -1,5 +1,6 @@
 
 import {NextResponse} from "next/server";
+import {sql} from "@vercel/postgres";
 import {ensureSchema,log} from "@/lib/db";
 export async function POST(req){try{const{game,pin,playerId,score}=await req.json();
 if(![1,2,3,4].includes(game))return NextResponse.json({error:"잘못된 게임 번호"},{status:400});
