@@ -1,4 +1,3 @@
-
 "use client";
 import {useEffect,useState} from "react";
 import {useParams} from "next/navigation";
@@ -18,15 +17,16 @@ setBusy(true);try{const res=await fetch("/api/score",{method:"POST",headers:{"Co
 if(!game)return<main className="container"><div className="card">잘못된 게임 번호입니다.</div></main>;
 return(<main className="container">
 <div className="brand"><div className="logo">🧪</div><div><h1>HELL’S CHEMISTRY CASINO</h1><p>BOOTH TERMINAL {String(gameId).padStart(2,"0")}</p></div></div>
+<div className="mission accent"><span className="devil">😈</span><div><strong>LAB BREACH · {game.name}</strong><p>이 부스에서 참가자의 미니게임 결과를 입력해 악마의 침공을 막으세요.</p></div></div>
 {!authed?(<section className="card"><h2>{game.code} · {game.name}</h2><p className="small">부스 담당자 PIN을 입력하세요. PIN은 서버에서 검증됩니다.</p>
 <input inputMode="numeric" placeholder="부스 PIN" value={pin} onChange={e=>setPin(e.target.value)}/>
-<button style={{width:"100%",marginTop:12}} onClick={verify}>부스 입장</button>
-{msg&&<div className={`notice ${msg.type}`} style={{marginTop:12}}>{msg.text}</div>}</section>):(
+<button style={{width:"100%",marginTop:10}} onClick={verify}>부스 입장</button>
+{msg&&<div className={`notice ${msg.type}`} style={{marginTop:10}}>{msg.text}</div>}</section>):(
 <><div className="statusbar"><span className={`badge ${online?"ok":"bad"}`}>{online?"🟢 SYSTEM ONLINE":"🔴 연결 끊김"}</span><span>{game.code} · {game.name}</span></div>
 <section className="card"><h2>PLAYER ID</h2><input placeholder="예: 001" value={playerId} onChange={e=>{setPlayerId(e.target.value);setMsg(null);}}/>
-<button className="ghost" style={{width:"100%",marginTop:12}} onClick={checkPlayer}>참가자 확인</button>
-{current&&(<div className="card" style={{marginTop:14,background:"var(--sky)"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><strong style={{fontSize:22}}>참가번호 {current.id}</strong><span className="badge">{current.score===null?"미입력":`현재 ${current.score}점`}</span></div><p className="small">다른 게임 점수는 변경되지 않으며, 이 화면에서는 {game.code}만 저장할 수 있습니다.</p></div>)}
-<div className="grid grid-4" style={{marginTop:16}}>{[0,1,2].map(n=>(<button key={n} className={`scoreBtn ${score===n?"selected":""}`} onClick={()=>setScore(n)}>{n}점</button>))}</div>
-<button style={{width:"100%",marginTop:14}} disabled={busy} onClick={save}>{busy?"저장 중...":"점수 저장"}</button>
-{msg&&<div className={`notice ${msg.type}`} style={{marginTop:12}}>{msg.text}</div>}</section></>)}
+<button className="ghost" style={{width:"100%",marginTop:10}} onClick={checkPlayer}>참가자 확인</button>
+{current&&(<div className="card" style={{marginTop:10,background:"var(--sky)"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><strong style={{fontSize:18}}>참가번호 {current.id}</strong><span className="badge">{current.score===null?"미입력":`현재 ${current.score}점`}</span></div><p className="small">다른 게임 점수는 변경되지 않으며, 이 화면에서는 {game.code}만 저장할 수 있습니다.</p></div>)}
+<div className="grid" style={{gridTemplateColumns:"repeat(3,1fr)",marginTop:12}}>{[0,1,2].map(n=>(<button key={n} className={`scoreBtn ${score===n?"selected":""}`} onClick={()=>setScore(n)}>{n}점</button>))}</div>
+<button style={{width:"100%",marginTop:10}} disabled={busy} onClick={save}>{busy?"저장 중...":"점수 저장"}</button>
+{msg&&<div className={`notice ${msg.type}`} style={{marginTop:10}}>{msg.text}</div>}</section></>)}
 </main>);}
