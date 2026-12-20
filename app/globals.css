@@ -21,11 +21,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;b
 .notice{border-radius:14px;padding:10px;font-weight:700;font-size:14px}.notice.ok{background:#dcfce7;color:#166534}.notice.bad{background:#fee2e2;color:#991b1b}.notice.warn{background:#fef3c7;color:#92400e}
 .mission{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,var(--navy),var(--royal));color:#fff;border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 8px 20px rgba(16,37,77,.18)}
 .mission.accent{border-left:5px solid var(--coral)}
-.mission strong{font-size:15px}.mission p{margin:2px 0 0;font-size:12px;opacity:.85}
-.devil-mascot{width:64px;height:64px;flex-shrink:0;animation:bounce 1.6s ease-in-out infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.mission strong{font-size:16px}.mission p{margin:2px 0 0;font-size:12px;opacity:.85}
+.devil-mascot{flex-shrink:0;animation:bounce 1.6s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .game-card{transition:transform .15s ease}.game-card:hover{transform:translateY(-2px)}
-.gamename{font-size:16px;font-weight:800;margin:2px 0 4px;line-height:1.25}
+.game-pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;color:var(--royal);background:var(--sky);border-radius:999px;padding:2px 8px}
+.gamename{font-size:19px;font-weight:900;margin:8px 0 6px;line-height:1.25;color:var(--navy);word-break:keep-all}
 .gamescore{font-size:24px;font-weight:800;margin-bottom:6px}
 .mascot{font-size:34px}
 .link{color:var(--royal);word-break:break-all}.small{font-size:11px;color:#64748b}
