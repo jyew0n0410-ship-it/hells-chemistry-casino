@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
-import {GAMES,gradeOf,playerStatus} from "@/lib/shared";
+import {GAMES,gradeOf,playerStatus,prizeOf} from "@/lib/shared";
 import {CHAR} from "@/lib/chars";
 import Char from "@/components/Char";
 export default function Admin(){
@@ -32,13 +32,13 @@ return(<main className="container">
 <label className="secondary" style={{display:"grid",placeItems:"center",border:"2px solid var(--navy)",borderRadius:14,minHeight:48,cursor:"pointer",fontWeight:800}}>백업 복원<input type="file" accept=".json" hidden onChange={restore}/></label></div></section>
 <section className="card" style={{marginTop:12}}><h2>검색</h2><input placeholder="참가 번호 검색" value={query} onChange={e=>setQuery(e.target.value)}/></section>
 <section className="card" style={{marginTop:12}}><h2>🏆 완료 참가자 · 순위</h2><div style={{overflowX:"auto"}}><table>
-<thead><tr><th>순위</th><th>PLAYER ID</th>{GAMES.map(g=><th key={g.id}>{g.code}</th>)}<th>총점</th><th>등급</th><th>REWARD</th><th>관리</th></tr></thead>
-<tbody>{done.map(r=>(<tr key={r.id} className="done"><td><strong>{rankMap[r.id]}</strong></td><td>{r.id}</td>{r.scores.map((s,i)=><td key={i}>{s===null?"-":s}</td>)}<td><strong>{r.total}</strong></td><td>{gradeOf(r.total)}</td><td><span className={`badge ${r.reward==="done"?"ok":"warn"}`}>{r.reward==="done"?"지급 완료":"대기"}</span></td>
+<thead><tr><th>순위</th><th>PLAYER ID</th>{GAMES.map(g=><th key={g.id}>{g.code}</th>)}<th>총점</th><th>등급</th><th>받을 상품</th><th>REWARD</th><th>관리</th></tr></thead>
+<tbody>{done.map(r=>(<tr key={r.id} className="done"><td><strong>{rankMap[r.id]}</strong></td><td>{r.id}</td>{r.scores.map((s,i)=><td key={i}>{s===null?"-":s}</td>)}<td><strong>{r.total}</strong></td><td>{gradeOf(r.total)}</td><td style={{fontWeight:900,color:"var(--crimson)"}}>{prizeOf(r.total)||"상품 없음"}</td><td><span className={`badge ${r.reward==="done"?"ok":"warn"}`}>{r.reward==="done"?"지급 완료":"대기"}</span></td>
 <td style={{whiteSpace:"nowrap"}}><button className="ghost" onClick={()=>showQr(r)}>QR</button>{" "}<button className="evil" onClick={()=>post("/api/reward",{playerId:r.id,status:r.reward==="done"?"pending":"done"},"상품 지급 상태 변경")}>{r.reward==="done"?"지급 취소":"지급 완료"}</button>{" "}<button className="danger" onClick={()=>{if(confirm(`${r.id} 참가 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.`))post("/api/players/delete",{playerId:r.id},"삭제 완료");}}>삭제</button></td></tr>))}
-{done.length===0&&<tr><td colSpan={10}><div className="empty"><Char src={CHAR("chii-sleep")} size={90}/>아직 모든 게임을 클리어한 참가자가 없습니다.</div></td></tr>}</tbody></table></div></section>
+{done.length===0&&<tr><td colSpan={11}><div className="empty"><Char src={CHAR("chii-sleep")} size={90}/>아직 모든 게임을 클리어한 참가자가 없습니다.</div></td></tr>}</tbody></table></div></section>
 <section className="card" style={{marginTop:12}}><h2>진행 중 참가자</h2><div style={{overflowX:"auto"}}><table>
-<thead><tr><th>PLAYER ID</th>{GAMES.map(g=><th key={g.id}>{g.code}</th>)}<th>입력 상태</th><th>관리</th></tr></thead>
-<tbody>{progress.map(r=>(<tr key={r.id}><td>{r.id}</td>{r.scores.map((s,i)=><td key={i}>{s===null?"미입력":s}</td>)}<td><span className="badge warn">{playerStatus(r.scores,r.reward)}</span></td><td style={{whiteSpace:"nowrap"}}><button className="ghost" onClick={()=>showQr(r)}>QR</button>{" "}<button className="danger" onClick={()=>{if(confirm(`${r.id} 참가 기록을 삭제할까요?`))post("/api/players/delete",{playerId:r.id},"삭제 완료");}}>삭제</button></td></tr>))}
-{progress.length===0&&<tr><td colSpan={7}>모든 참가자가 완료되었습니다.</td></tr>}</tbody></table></div></section>
+<thead><tr><th>PLAYER ID</th>{GAMES.map(g=><th key={g.id}>{g.code}</th>)}<th>입력 상태</th><th>현재 점수 기준 상품</th><th>관리</th></tr></thead>
+<tbody>{progress.map(r=>(<tr key={r.id}><td>{r.id}</td>{r.scores.map((s,i)=><td key={i}>{s===null?"미입력":s}</td>)}<td><span className="badge warn">{playerStatus(r.scores,r.reward)}</span></td><td>{prizeOf(r.total)||"-"}</td><td style={{whiteSpace:"nowrap"}}><button className="ghost" onClick={()=>showQr(r)}>QR</button>{" "}<button className="danger" onClick={()=>{if(confirm(`${r.id} 참가 기록을 삭제할까요?`))post("/api/players/delete",{playerId:r.id},"삭제 완료");}}>삭제</button></td></tr>))}
+{progress.length===0&&<tr><td colSpan={8}>모든 참가자가 완료되었습니다.</td></tr>}</tbody></table></div></section>
 {qr&&(<div className="card" style={{marginTop:12,textAlign:"center"}}><h2>QR ACCESS PASS · {qr.id}</h2><div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:10}}><img src={qr.dataUrl} alt={`${qr.id} QR`} style={{width:220,borderRadius:14}}/><Char src={CHAR("usagi-wink")} size={90} className="bob"/></div><p className="link">{qr.url}</p><button className="secondary" onClick={()=>window.print()}>인쇄</button>{" "}<button className="ghost" onClick={()=>setQr(null)}>닫기</button></div>)}
 </main>);}
