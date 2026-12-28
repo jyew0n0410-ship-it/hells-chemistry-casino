@@ -84,6 +84,7 @@
         <div class="rule"><b>0·1·2점</b><span>최종 지급 점수</span></div>
       </div>
       <p class="hint">진행자가 15초 안에 완성한 모형을 확인하고 <b>성공</b>을 눌러주세요.<br>시간이 끝나면 자동으로 실패 처리됩니다.<br><b>성공 0~1개: 0점　|　2~3개: 1점　|　4개: 2점</b><br>아래 10종류 중 매 판 4개가 무작위로 출제됩니다. 같은 판에서는 중복되지 않습니다.</p>
+      <button class="secondary" id="introFullscreenBtn" style="width:min(100%,440px);min-height:58px;font-size:clamp(18px,2.8vw,22px)">⛶ 전체 화면으로 시작</button>
       <button class="primary" id="startBtn">게임 시작</button>
     </section>
 
@@ -214,7 +215,10 @@
   $('failBtn').addEventListener('click',()=>judge(false));
   $('nextBtn').addEventListener('click',next);
   $('restartBtn').addEventListener('click',startGame);
-  $('fullscreenBtn').addEventListener('click',async()=>{try{if(!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen();}catch(e){$('status').textContent='전체 화면은 브라우저 메뉴에서 켜주세요.';}});
+  async function toggleFullscreen(){try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();}else{await document.exitFullscreen();}}catch(e){const msg='전체 화면을 사용할 수 없어요. 브라우저 메뉴에서 전체 화면을 켜주세요.';$('status').textContent=msg;}}
+  $('introFullscreenBtn').addEventListener('click',toggleFullscreen);
+  $('fullscreenBtn').addEventListener('click',toggleFullscreen);
+  document.addEventListener('fullscreenchange',()=>{const label=document.fullscreenElement?'⛶ 전체 화면 해제':'⛶ 전체 화면';$('fullscreenBtn').textContent=label;$('introFullscreenBtn').textContent=document.fullscreenElement?'⛶ 전체 화면 사용 중':'⛶ 전체 화면으로 시작';});
   document.addEventListener('keydown',e=>{
     if(!$('game').classList.contains('active')) return;
     if(e.key==='1'||e.key.toLowerCase()==='s') judge(true);
@@ -222,6 +226,5 @@
   });
 })();
 </script>
-<script src="/games/bridge.js" data-game="3"></script>
 </body>
 </html>
