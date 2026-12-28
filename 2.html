@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#11183f">
+<title>고요 속의 외침 | HELL'S CHEMISTRY CASINO</title>
+<style>
+:root{--navy:#11183f;--navy2:#202a5d;--blue:#4e8fe8;--pink:#f17db3;--cream:#fffaf4;--ink:#172044;--muted:#68739a;--green:#5ac6a0}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--navy);color:#fff;font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:18px;overflow-x:hidden}
+.app{width:min(100%,1000px);min-height:min(94svh,1000px);display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{line-height:1.2}.eyebrow{color:#d5dafa;font-size:14px;font-weight:850;letter-spacing:.13em}
+h1{margin:5px 0 0;font-size:clamp(27px,4.5vw,38px);letter-spacing:-.04em}
+.top-actions{display:flex;gap:8px}.ghost{border:1px solid #536094;color:#e3e8ff;background:#202a5d;border-radius:13px;padding:12px 14px;font-weight:800;font-size:14px;cursor:pointer}
+.status{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:9px}
+.pill{background:#202a5d;border:1px solid #39477e;border-radius:15px;padding:12px 15px;min-width:0}
+.pill small{display:block;color:#b7c1eb;font-weight:800;font-size:13px;letter-spacing:.04em}
+.pill strong{display:block;margin-top:3px;font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums}
+.version{text-align:center;min-width:92px}.version strong{color:#ffd4e9;font-size:27px}.timer{text-align:right}.timer strong{font-size:32px}
+.track{height:11px;background:#293365;border-radius:99px;overflow:hidden}.bar{height:100%;width:100%;background:linear-gradient(90deg,#65d2ae,#7fb5ff,#f58bbb);border-radius:inherit;transition:width .12s linear}
+.stage{flex:1;min-height:390px;display:flex}
+.card{position:relative;flex:1;border:0;border-radius:30px;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:42px 22px;user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 14px 40px #070d2b66,inset 0 0 0 5px #e6e8f7;text-align:center}
+.card.ready{background:linear-gradient(145deg,#fffaf4,#eff3ff)}.card.done{background:linear-gradient(145deg,#fff8fc,#eafaf4)}
+.card-label{position:absolute;top:24px;left:27px;color:#63709c;font-size:15px;font-weight:950;letter-spacing:.13em}
+.tap-hint{position:absolute;bottom:22px;color:#7380a7;font-size:16px;font-weight:750}
+.word{font-size:clamp(68px,13vw,126px);line-height:1.12;font-weight:950;letter-spacing:-.055em;overflow-wrap:anywhere;color:#18265c;max-width:100%}
+.prompt{font-size:clamp(23px,4vw,32px);color:#394775;font-weight:900;line-height:1.5}
+.subprompt{margin-top:13px;color:#7781a0;font-size:17px;font-weight:700;line-height:1.5}
+.controls{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+button.primary,button.secondary{border:0;border-radius:17px;padding:21px 14px;font-size:22px;font-weight:950;cursor:pointer;touch-action:manipulation}
+.primary{color:#11183f;background:linear-gradient(100deg,#ffd2e7,#a9d5ff);box-shadow:0 6px 0 #8e9dcf}.primary:active{transform:translateY(3px);box-shadow:0 3px 0 #8e9dcf}
+.secondary{color:#e7ebff;background:#29366f;border:1px solid #46558f!important}
+button:disabled{opacity:.45;cursor:not-allowed}.controls.finished{grid-template-columns:1fr}.controls.finished #nextBtn{display:none}
+.results{background:#f9faff;color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 12px 35px #070d2b55}.results[hidden]{display:none}
+.result-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.result-heading h2{margin:0;font-size:25px;color:#202c66}
+.result-total{color:#116e58;background:#ddf8ef;border-radius:13px;padding:11px 17px;font-size:28px;font-weight:950;white-space:nowrap}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.summary-box{background:#edf1ff;border-radius:13px;padding:12px 8px;text-align:center}.summary-box small{display:block;color:#657096;font-size:12px;font-weight:850}.summary-box strong{display:block;color:#24366f;font-size:25px;margin-top:3px}
+.score-guide{background:#fff3d9;color:#7d5713;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:850;line-height:1.55;margin-bottom:13px}
+.result-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.result-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #e5e9f6;border-radius:11px;padding:10px 12px;min-width:0}
+.result-word{color:#202c5d;font-weight:900;font-size:17px;overflow-wrap:anywhere}.result-mark{flex:0 0 auto;font-size:13px;font-weight:950;border-radius:999px;padding:6px 9px}
+.result-mark.correct{color:#147354;background:#e0f8ed}.result-mark.pass{color:#78627d;background:#f0eaf4}.result-mark.timeout{color:#a04a28;background:#fff0e6}
+.footer{color:#aab5df;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:750;text-align:center}
+.time-low .timer strong{color:#ff9bbf}.time-low .bar{background:#ff719f}
+@media(max-width:600px){body{padding:11px}.app{min-height:calc(100svh - 22px);gap:12px}.top{align-items:flex-start}.eyebrow{font-size:10px}.ghost{padding:9px 9px;font-size:12px}.status{grid-template-columns:1fr auto 1fr;gap:6px}.pill{padding:10px 9px}.pill small{font-size:10px}.pill strong{font-size:20px}.version{min-width:61px}.version strong{font-size:22px}.timer strong{font-size:25px}.stage{min-height:340px}.card{border-radius:23px;padding:30px 13px}.card-label{top:17px;left:18px;font-size:12px}.tap-hint{bottom:17px;font-size:13px}.word{font-size:clamp(58px,15vw,100px)}.prompt{font-size:clamp(21px,5vw,27px)}.subprompt{font-size:14px}button.primary,button.secondary{padding:18px 8px;font-size:18px}.result-heading h2{font-size:20px}.result-total{font-size:22px;padding:9px 12px}.summary-box strong{font-size:21px}.result-list{grid-template-columns:1fr}.result-word{font-size:16px}.footer{font-size:11px}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <header class="top">
+    <div class="brand"><div class="eyebrow">HELL'S CHEMISTRY CASINO · GAME 02</div><h1>고요 속의 외침</h1></div>
+    <div class="top-actions"><button class="ghost" id="soundToggle" type="button">효과음 OFF</button><button class="ghost" id="fullBtn" type="button">전체 화면</button></div>
+  </header>
+  <section class="status" aria-label="게임 상태">
+    <div class="pill"><small>진행 단어</small><strong id="count">0 / 10</strong></div>
+    <div class="pill version"><small>VERSION</small><strong id="version">–</strong></div>
+    <div class="pill timer" id="timerPill"><small>남은 시간</small><strong id="time">01:00</strong></div>
+  </section>
+  <div class="track" aria-hidden="true"><div class="bar" id="bar"></div></div>
+  <section class="stage"><div class="card ready" id="wordCard">
+    <span class="card-label" id="cardLabel">READY?</span>
+    <span class="prompt" id="mainText">60초 동안<br>입모양을 보고 단어를 맞혀보세요!</span>
+    <span class="subprompt" id="subText">10개 중 맞힌 개수에 따라 최종 점수가 정해집니다.</span>
+    <span class="tap-hint" id="tapHint">정답 또는 패스를 누르면 다음 단어로 넘어갑니다.</span>
+  </div></section>
+  <section class="controls" id="controls">
+    <button class="primary" id="startBtn" type="button">게임 시작</button>
+    <button class="secondary" id="nextBtn" type="button" disabled>패스</button>
+  </section>
+  <section class="results" id="results" hidden aria-live="polite">
+    <div class="result-heading"><h2 id="resultTitle">라운드 결과</h2><div class="result-total" id="resultTotal">최종 0점</div></div>
+    <div class="summary-grid">
+      <div class="summary-box"><small>정답</small><strong id="correctCount">0개</strong></div>
+      <div class="summary-box"><small>패스·시간 종료</small><strong id="passCount">0개</strong></div>
+      <div class="summary-box"><small>진행한 단어</small><strong id="playedCount">0 / 10</strong></div>
+    </div>
+    <div class="score-guide">최종 점수 기준　0~3개 정답 = 0점　/　4~7개 = 1점　/　8~10개 = 2점</div>
+    <div class="result-list" id="resultList"></div>
+  </section>
+  <footer class="footer"><span>60초 동안 10개 도전 · 참가자 최종 점수는 0점 / 1점 / 2점 중 하나</span></footer>
+</main>
+<script>
+(() => {
+  // 모든 버전에 화학 용어와 일상·웃긴 단어를 섞었습니다. 단어마다 배점은 없습니다.
+  const decks = {
+    A: ['원자','산소','페놀프탈레인','아보가드로수','뿌링클','붕어빵','마시멜로','고라니','오리너구리','코딱지'],
+    B: ['수소','이온','분별증류','르샤틀리에','탕후루','치킨무','컵라면','펭귄','나무늘보','청설모'],
+    C: ['탄소','촉매','몰농도','산화환원','마라탕','호떡','젤리곰','알파카','오징어','두더지'],
+    D: ['전자','칼슘','공유결합','이온화에너지','푸딩','김밥','솜사탕','코딱지','고라니','해파리'],
+    E: ['철','구리','중화반응','탄산수소나트륨','치킨무','아이스크림','순대','펭귄','오리너구리','나무늘보']
+  };
+  const $ = id => document.getElementById(id);
+  const app = $('app'), startBtn = $('startBtn'), nextBtn = $('nextBtn');
+  const countEl = $('count'), versionEl = $('version'), timeEl = $('time'), bar = $('bar');
+  const mainText = $('mainText'), subText = $('subText'), cardLabel = $('cardLabel'), tapHint = $('tapHint');
+  const controls = $('controls'), resultsPanel = $('results'), resultList = $('resultList');
+  let active = false, deck = [], wordIndex = 0, results = [], correctCount = 0;
+  let currentWord = null, endAt = 0, tickId = null, lastVersion = '', soundOn = false, audioCtx = null;
+
+  function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  function chooseVersion(){const choices=Object.keys(decks).filter(v=>v!==lastVersion);const v=choices[Math.floor(Math.random()*choices.length)];lastVersion=v;return v;}
+  function beep(freq=660,duration=.07){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.04,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration);}catch(e){}}
+  function updateCounters(){countEl.textContent=`${results.length} / 10`;}
+  function setReady(){
+    $('wordCard').className='card ready';cardLabel.textContent='READY?';mainText.className='prompt';mainText.innerHTML='60초 동안<br>입모양을 보고 단어를 맞혀보세요!';
+    subText.textContent='10개 중 맞힌 개수에 따라 최종 점수가 정해집니다.';tapHint.textContent='정답 또는 패스를 누르면 다음 단어로 넘어갑니다.';
+    startBtn.textContent='게임 시작';startBtn.disabled=false;nextBtn.textContent='패스';nextBtn.disabled=true;nextBtn.style.display='';controls.classList.remove('finished');
+    resultsPanel.hidden=true;versionEl.textContent='–';countEl.textContent='0 / 10';timeEl.textContent='01:00';bar.style.width='100%';app.classList.remove('time-low');
+  }
+  function showWord(){
+    if(!active)return;if(wordIndex>=deck.length){finishGame('completed');return;}
+    currentWord=deck[wordIndex];$('wordCard').className='card';cardLabel.textContent=`WORD ${wordIndex+1} / 10`;
+    mainText.textContent=currentWord;mainText.className='word';subText.textContent='';tapHint.textContent='정답 또는 패스를 선택하세요';
+    startBtn.textContent='정답 ✓';nextBtn.textContent='패스';nextBtn.disabled=false;updateCounters();beep(520,.045);
+  }
+  function recordResult(type){
+    if(!active||!currentWord)return;
+    results.push({word:currentWord,type});if(type==='correct')correctCount++;
+    wordIndex++;currentWord=null;updateCounters();beep(type==='correct'?780:360,.07);
+    if(wordIndex>=deck.length)finishGame('completed');else showWord();
+  }
+  function escapeHtml(str){return String(str).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+  function awardScore(n){return n>=8?2:(n>=4?1:0);}
+  function renderResults(reason){
+    const passed=results.filter(r=>r.type!=='correct').length, score=awardScore(correctCount);
+    $('resultTitle').textContent=reason==='timeout'?'시간 종료!':'10개 완료!';$('resultTotal').textContent=`최종 ${score}점`;
+    $('correctCount').textContent=`${correctCount}개`;$('passCount').textContent=`${passed}개`;$('playedCount').textContent=`${results.length} / 10`;
+    resultList.innerHTML=results.map((r,i)=>{const cls=r.type==='correct'?'correct':(r.type==='timeout'?'timeout':'pass');const label=r.type==='correct'?'정답':(r.type==='timeout'?'시간 종료':'패스');return `<div class="result-row"><span class="result-word">${i+1}. ${escapeHtml(r.word)}</span><span class="result-mark ${cls}">${label}</span></div>`;}).join('');
+    resultsPanel.hidden=false;
+  }
+  function finishGame(reason){
+    if(!active)return;
+    if(reason==='timeout'&&currentWord){results.push({word:currentWord,type:'timeout'});wordIndex++;currentWord=null;}
+    active=false;clearInterval(tickId);$('wordCard').className='card done';cardLabel.textContent=reason==='timeout'?'TIME UP!':'ROUND CLEAR!';
+    mainText.className='prompt';mainText.textContent=reason==='timeout'?'시간 종료!':'10개 완료!';subText.textContent='맞힌 개수에 따라 최종 점수 0점·1점·2점이 정해집니다.';
+    tapHint.textContent='새 라운드를 시작하면 직전과 다른 버전이 선택됩니다.';nextBtn.disabled=true;startBtn.disabled=false;startBtn.textContent='다른 버전으로 다시 시작';controls.classList.add('finished');
+    if(reason==='timeout'){timeEl.textContent='00:00';bar.style.width='0%';}app.classList.remove('time-low');renderResults(reason);beep(reason==='timeout'?390:880,.18);
+  }
+  function renderTime(){const remain=Math.max(0,endAt-Date.now()),sec=Math.ceil(remain/1000),mm=String(Math.floor(sec/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');timeEl.textContent=`${mm}:${ss}`;bar.style.width=`${Math.max(0,remain/60000*100)}%`;if(sec<=10)app.classList.add('time-low');if(remain<=0)finishGame('timeout');}
+  function startGame(){
+    if(active)return;clearInterval(tickId);const version=chooseVersion();deck=shuffle(decks[version]);wordIndex=0;results=[];correctCount=0;currentWord=null;active=true;
+    versionEl.textContent=version;resultsPanel.hidden=true;controls.classList.remove('finished');startBtn.disabled=false;nextBtn.disabled=false;
+    endAt=Date.now()+60000;updateCounters();showWord();renderTime();tickId=setInterval(renderTime,100);
+  }
+  startBtn.addEventListener('click',()=>{if(active)recordResult('correct');else startGame();});
+  nextBtn.addEventListener('click',()=>recordResult('pass'));
+  $('fullBtn').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){$('fullBtn').textContent='전체 화면 미지원';}});
+  $('soundToggle').addEventListener('click',()=>{soundOn=!soundOn;$('soundToggle').textContent=soundOn?'효과음 ON':'효과음 OFF';if(soundOn)beep(660,.08);});
+  document.addEventListener('keydown',e=>{if(!active)return;if(e.code==='Space'){e.preventDefault();recordResult('pass');}if(e.code==='Enter'){e.preventDefault();recordResult('correct');}});
+  setReady();
+})();
+</script>
+<script src="/games/bridge.js" data-game="2"></script>
+</body>
+</html>
