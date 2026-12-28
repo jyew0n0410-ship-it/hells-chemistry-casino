@@ -11,6 +11,7 @@ const [pin,setPin]=useState("");const [authed,setAuthed]=useState(false);const [
 const [score,setScore]=useState(null);const [msg,setMsg]=useState(null);const [online,setOnline]=useState(true);
 const [current,setCurrent]=useState(null);const [busy,setBusy]=useState(false);const [view,setView]=useState("game");
 useEffect(()=>{if(!authed||view!=="manual")return;const t=setInterval(checkPlayer,2500);return()=>clearInterval(t);},[authed,playerId,view]);
+function injectBridge(e){try{const d=e.currentTarget.contentDocument;const w=e.currentTarget.contentWindow;if(!d||!d.body||w.__hccLoaded)return;const s=d.createElement("script");s.src="/games/bridge.js?v=2";s.setAttribute("data-game",String(gameId));d.body.appendChild(s);}catch{}}
 async function verify(){setMsg(null);const res=await fetch("/api/booth/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game:gameId,pin})});const data=await res.json();if(res.ok){try{sessionStorage.setItem("hcc_pin",pin);}catch{}setAuthed(true);}else setMsg({type:"bad",text:data.error||"PIN 인증 실패"});}
 async function checkPlayer(){if(!playerId.trim())return setCurrent(null);try{const res=await fetch(`/api/booth/player?game=${gameId}&pin=${encodeURIComponent(pin)}&playerId=${encodeURIComponent(playerId.trim())}`);const data=await res.json();setOnline(res.ok);setCurrent(res.ok?data:null);if(!res.ok)setMsg({type:"warn",text:data.error||"참가자를 찾을 수 없습니다."});}catch{setOnline(false);}}
 async function save(){if(score===null)return setMsg({type:"bad",text:"점수를 선택하세요."});if(!current)return setMsg({type:"bad",text:"참가 번호를 먼저 확인하세요."});
@@ -27,7 +28,7 @@ return(<main className="container">
 {msg&&<div className={`notice ${msg.type}`} style={{marginTop:10}}>{msg.text}</div>}</section>):(
 <><div className="statusbar"><span className={`badge ${online?"ok":"bad"}`}>{online?"🟢 SYSTEM ONLINE":"🔴 연결 끊김"}</span><span>{game.code} · {game.name}</span></div>
 {hasGame&&(<div className="grid grid-2" style={{marginBottom:10}}><button className={view==="game"?"evil":"secondary"} onClick={()=>setView("game")}>🎮 게임 실행</button><button className={view==="manual"?"evil":"secondary"} onClick={()=>setView("manual")}>✍️ 수동 점수 입력</button></div>)}
-{hasGame&&view==="game"&&(<iframe src={`/games/${gameId}.html`} title={game.name} allow="fullscreen" style={{width:"100%",height:"calc(100vh - 230px)",minHeight:560,border:0,borderRadius:16,background:"#111"}}/>)}
+{hasGame&&view==="game"&&(<iframe src={`/games/${gameId}.html`} onLoad={injectBridge} title={game.name} allow="fullscreen" style={{width:"100%",height:"calc(100vh - 230px)",minHeight:560,border:0,borderRadius:16,background:"#111"}}/>)}
 {(!hasGame||view==="manual")&&(<section className="card"><h2>PLAYER ID</h2><input placeholder="예: 001" value={playerId} onChange={e=>{setPlayerId(e.target.value);setMsg(null);}}/>
 <button className="ghost" style={{width:"100%",marginTop:10}} onClick={checkPlayer}>참가자 확인</button>
 {current&&(<div className="card" style={{marginTop:10,background:"var(--sky)"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><strong style={{fontSize:18}}>참가번호 {current.id}</strong><span className="badge">{current.score===null?"미입력":`현재 ${current.score}점`}</span></div><p className="small">다른 게임 점수는 변경되지 않으며, 이 화면에서는 {game.code}만 저장할 수 있습니다.</p></div>)}

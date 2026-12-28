@@ -1,7 +1,8 @@
 (function(){
 "use strict";
 var s=document.currentScript,G=Number(s&&s.getAttribute("data-game"));
-if(![2,3,4].indexOf||!G)return;
+if(!G||window.__hccLoaded)return;
+window.__hccLoaded=true;
 var PAIR=G===2;
 var DET={
 2:function(){var r=document.getElementById("results");if(!r||r.hidden)return null;var m=(document.getElementById("resultTotal").textContent||"").match(/(\d)/);return m?+m[1]:null;},
