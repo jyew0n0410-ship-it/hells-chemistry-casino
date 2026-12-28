@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#171a4b" />
+<title>분자 구조 챌린지 | HELL'S CHEMISTRY CASINO</title>
+<style>
+  :root{--navy:#171a4b;--navy2:#242b69;--pink:#ff9acb;--cyan:#8ee9ef;--white:#fff;--muted:#d8ddfb;--green:#45d6a0;--red:#ff718b;--gold:#ffd16d}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:radial-gradient(circle at 15% 10%,#3c347e 0,transparent 32%),radial-gradient(circle at 90% 80%,#173c70 0,transparent 36%),linear-gradient(145deg,#101332,#1b2055 58%,#111635);color:var(--white)}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;overflow-x:hidden}
+  .app{width:min(100%,900px);min-height:min(92vh,850px);display:flex;flex-direction:column;gap:16px}
+  header{text-align:center;padding:5px 0 0}
+  .eyebrow{font-size:clamp(12px,2vw,16px);font-weight:800;letter-spacing:.19em;color:var(--cyan)}
+  h1{font-size:clamp(27px,5vw,46px);line-height:1.12;margin:7px 0 4px;font-weight:950;letter-spacing:-.04em}
+  .subtitle{font-size:clamp(13px,2vw,17px);color:#e4e7ff;font-weight:650}
+  .panel{background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.19);border-radius:27px;padding:clamp(16px,3.2vw,30px);box-shadow:0 20px 60px rgba(0,0,0,.22);backdrop-filter:blur(10px);flex:1;display:flex;flex-direction:column;justify-content:center}
+  .screen{display:none;gap:20px;text-align:center}
+  .screen.active{display:flex;flex-direction:column;align-items:center}
+  .intro-title{font-size:clamp(23px,4vw,34px);font-weight:900;color:var(--pink);margin:0}
+  .intro-copy{font-size:clamp(16px,2.7vw,21px);line-height:1.65;color:#f4f5ff;margin:0;word-break:keep-all}
+  .rules{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0}
+  .rule{background:rgba(255,255,255,.09);border-radius:17px;padding:13px 7px}
+  .rule b{display:block;font-size:clamp(19px,3vw,26px);color:var(--gold)}
+  .rule span{font-size:clamp(12px,1.8vw,15px);color:#e8eaff;font-weight:700}
+  .element-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .element{width:47px;height:51px;border-radius:12px;background:linear-gradient(145deg,#fff,#dce9ff);color:#17204e;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:950;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+  .element small{font-size:9px;font-weight:700;opacity:.75}
+  button{border:0;cursor:pointer;font:inherit;font-weight:900;touch-action:manipulation;transition:transform .08s ease,filter .15s ease}
+  button:active{transform:scale(.97)}
+  .primary{background:linear-gradient(100deg,#ff91c6,#b69cff);color:#241747;border-radius:18px;padding:18px 30px;font-size:clamp(19px,3vw,24px);box-shadow:0 7px 0 #754d9d;width:min(100%,440px);}
+  .secondary{background:rgba(255,255,255,.13);color:white;border:1px solid rgba(255,255,255,.27);border-radius:14px;padding:12px 18px;font-size:15px}
+  .topline{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .round-pill{background:rgba(142,233,239,.16);color:var(--cyan);border:1px solid rgba(142,233,239,.4);border-radius:999px;padding:9px 15px;font-size:clamp(14px,2vw,17px);font-weight:900}
+  .timer{font-size:clamp(33px,7vw,58px);font-weight:1000;letter-spacing:-.04em;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+  .timer.urgent{color:#ff718b;animation:pulse .65s infinite alternate}
+  @keyframes pulse{to{transform:scale(1.06);filter:brightness(1.3)}}
+  .progress{height:9px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;width:100%}
+  .bar{height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));border-radius:99px;transition:width .15s linear}
+  .mission-label{font-size:clamp(14px,2vw,18px);font-weight:850;color:#dfe4ff;letter-spacing:.1em}
+  .molecule-name{font-size:clamp(34px,7vw,66px);font-weight:1000;line-height:1.14;letter-spacing:-.05em;margin:0;word-break:keep-all}
+  .formula{font-size:clamp(58px,13vw,112px);line-height:1.04;font-weight:1000;color:var(--cyan);text-shadow:0 5px 0 rgba(0,0,0,.18);letter-spacing:-.035em}
+  .formula sub{font-size:.48em;vertical-align:baseline;position:relative;bottom:-.18em}
+  .difficulty{display:inline-block;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:900;background:rgba(255,255,255,.13);color:#fff}
+  .hint{font-size:clamp(14px,2vw,17px);color:#e2e6ff;line-height:1.5;margin:0}
+  .judge-area{width:100%;display:flex;flex-direction:column;gap:11px}
+  .judge-note{font-size:15px;color:#e6e9ff;font-weight:750}
+  .judge-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+  .judge{min-height:76px;border-radius:18px;font-size:clamp(21px,3.8vw,29px);font-weight:950;color:#10213a}
+  .judge.success{background:linear-gradient(135deg,#82f0c3,#36c994)}
+  .judge.fail{background:linear-gradient(135deg,#ffb0bd,#ff718b)}
+  .judge:disabled{opacity:.42;filter:grayscale(.45);cursor:not-allowed}
+  .status{font-size:clamp(19px,3vw,25px);font-weight:900;color:var(--gold);min-height:1.3em}
+  .result-title{font-size:clamp(26px,5vw,40px);font-weight:1000;margin:0}
+  .score-big{font-size:clamp(66px,13vw,112px);font-weight:1000;line-height:1;color:var(--gold)}
+  .score-label{font-size:clamp(20px,3vw,26px);font-weight:900}
+  .breakdown{width:100%;display:grid;gap:8px;text-align:left}
+  .result-row{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;padding:11px 13px;border-radius:13px;background:rgba(255,255,255,.09);font-size:clamp(14px,2vw,17px);font-weight:800}
+  .result-row .r{color:var(--cyan)}
+  .tag-ok{color:#71efb8}.tag-no{color:#ff9aaa}
+  .bottom{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .foot{text-align:center;font-size:12px;color:#bbc3ed;padding-bottom:3px}
+  @media(max-width:520px){body{padding:10px}.app{min-height:96vh;gap:10px}.panel{border-radius:21px;padding:16px 13px}.topline{align-items:center}.judge{min-height:70px}.result-row{grid-template-columns:38px 1fr auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="eyebrow">HELL'S CHEMISTRY CASINO · GAME 03</div>
+    <h1>분자 구조 챌린지</h1>
+    <div class="subtitle">주어진 원자로 분자 모형을 완성하라!</div>
+  </header>
+  <main class="panel">
+    <section id="intro" class="screen active">
+      <p class="intro-title">MOLECULE BUILDING</p>
+      <p class="intro-copy">화면에 무작위로 등장하는 분자 미션을 확인하고<br><b>15초 안에</b> 분자 모형을 완성하세요.</p>
+      <div class="element-row" aria-label="사용 가능한 원소">
+        <div class="element"><small>원소</small>H</div><div class="element"><small>원소</small>C</div><div class="element"><small>원소</small>N</div><div class="element"><small>원소</small>O</div><div class="element"><small>원소</small>Cl</div>
+      </div>
+      <div class="rules">
+        <div class="rule"><b>4문제</b><span>한 판 구성</span></div>
+        <div class="rule"><b>15초</b><span>문제당 제한</span></div>
+        <div class="rule"><b>0·1·2점</b><span>최종 지급 점수</span></div>
+      </div>
+      <p class="hint">진행자가 15초 안에 완성한 모형을 확인하고 <b>성공</b>을 눌러주세요.<br>시간이 끝나면 자동으로 실패 처리됩니다.<br><b>성공 0~1개: 0점　|　2~3개: 1점　|　4개: 2점</b><br>아래 10종류 중 매 판 4개가 무작위로 출제됩니다. 같은 판에서는 중복되지 않습니다.</p>
+      <button class="primary" id="startBtn">게임 시작</button>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="topline"><span id="roundPill" class="round-pill">MISSION 1 / 4</span><div id="timer" class="timer">15.0</div></div>
+      <div class="progress"><div id="bar" class="bar"></div></div>
+      <div class="mission-label">BUILD THIS MOLECULE</div>
+      <h2 id="molName" class="molecule-name">물</h2>
+      <div id="formula" class="formula">H<sub>2</sub>O</div>
+      <div id="difficulty" class="difficulty">분자 미션</div>
+      <p id="gameHint" class="hint">15초 안에 분자 모형을 완성하세요!</p>
+      <div id="status" class="status">준비되면 바로 시작!</div>
+      <div class="judge-area">
+        <div class="judge-note">진행자가 완성 여부를 확인하고 선택하세요.</div>
+        <div class="judge-buttons">
+          <button id="successBtn" class="judge success">✓ 성공</button>
+          <button id="failBtn" class="judge fail">✕ 실패</button>
+        </div>
+      </div>
+      <div class="bottom"><button class="secondary" id="fullscreenBtn">전체 화면</button></div>
+    </section>
+
+    <section id="between" class="screen">
+      <p class="result-title" id="roundResultTitle">MISSION CLEAR!</p>
+      <div class="score-label" id="roundResultText">1번 미션 성공</div>
+      <p class="hint">다음 분자 미션을 준비하세요.</p>
+      <button class="primary" id="nextBtn">다음 미션</button>
+    </section>
+
+    <section id="result" class="screen">
+      <p class="result-title">CHALLENGE RESULT</p>
+      <div class="score-big" id="finalScore">2점</div>
+      <div class="score-label" id="finalMessage">분자 구조 마스터!</div>
+      <p class="intro-copy" id="successCount">4문제 중 4문제 성공</p>
+      <div class="breakdown" id="breakdown"></div>
+      <p class="hint">최종 점수는 성공 개수로 결정됩니다.</p>
+      <button class="primary" id="restartBtn">새 게임 시작</button>
+    </section>
+  </main>
+  <div class="foot">사용 원소: H · C · N · O · Cl　|　한 판 4문제</div>
+</div>
+<script>
+(() => {
+  'use strict';
+  // 출제 분자는 사용자가 정한 10종류로만 제한합니다.
+  // 매 판 10종 중 4개를 중복 없이 무작위로 뽑습니다.
+  const pool = [
+    {name:'수소', formula:'H<sub>2</sub>', plain:'H₂'},
+    {name:'산소', formula:'O<sub>2</sub>', plain:'O₂'},
+    {name:'질소', formula:'N<sub>2</sub>', plain:'N₂'},
+    {name:'염소', formula:'Cl<sub>2</sub>', plain:'Cl₂'},
+    {name:'물', formula:'H<sub>2</sub>O', plain:'H₂O'},
+    {name:'염화수소', formula:'HCl', plain:'HCl'},
+    {name:'이산화탄소', formula:'CO<sub>2</sub>', plain:'CO₂'},
+    {name:'암모니아', formula:'NH<sub>3</sub>', plain:'NH₃'},
+    {name:'일산화탄소', formula:'CO', plain:'CO'},
+    {name:'메테인', formula:'CH<sub>4</sub>', plain:'CH₄'}
+  ];
+  const $ = id => document.getElementById(id);
+  const screens = ['intro','game','between','result'];
+  let questions = [], outcomes = [], index = 0, timerId = null, startAt = 0, remaining = 15, locked = false;
+
+  function showScreen(name){screens.forEach(s => $(s).classList.toggle('active', s === name));}
+  function shuffle(items){const a = items.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a;}
+  function pickRun(){
+    return shuffle(pool).slice(0,4);
+  }
+  function clearClock(){if(timerId){clearInterval(timerId);timerId=null;}}
+  function startGame(){
+    clearClock(); questions=pickRun(); outcomes=[]; index=0; showScreen('game'); loadQuestion();
+  }
+  function loadQuestion(){
+    clearClock(); locked=false; remaining=15;
+    const q=questions[index];
+    $('roundPill').textContent=`MISSION ${index+1} / 4`;
+    $('molName').textContent=q.name;
+    $('formula').innerHTML=q.formula;
+    $('difficulty').textContent='분자 미션';
+    $('timer').textContent='15.0'; $('timer').classList.remove('urgent');
+    $('bar').style.width='100%';
+    $('status').textContent='모형을 완성하세요!';
+    $('gameHint').textContent='15초 안에 분자 모형을 완성하세요!';
+    $('successBtn').disabled=false; $('failBtn').disabled=false;
+    startAt=performance.now();
+    timerId=setInterval(tick,50);
+  }
+  function tick(){
+    if(locked) return;
+    const elapsed=(performance.now()-startAt)/1000;
+    remaining=Math.max(0,15-elapsed);
+    $('timer').textContent=remaining.toFixed(1);
+    $('bar').style.width=(remaining/15*100)+'%';
+    if(remaining<=5) $('timer').classList.add('urgent');
+    if(remaining<=0){
+      clearClock();
+      $('timer').textContent='0.0'; $('bar').style.width='0%';
+      judge(false, true);
+    }
+  }
+  function judge(success, timedOut=false){
+    if(locked) return;
+    locked=true; clearClock();
+    outcomes.push({question:questions[index],success});
+    $('successBtn').disabled=true; $('failBtn').disabled=true;
+    $('status').textContent=success?'MISSION CLEAR!':'MISSION FAILED';
+    $('gameHint').textContent=timedOut?'제한시간 15초가 지나 자동 실패 처리되었습니다.':(success?'정답 처리되었습니다.':'실패 처리되었습니다.');
+    $('roundResultTitle').textContent=success?'MISSION CLEAR!':'TRY NEXT TIME!';
+    $('roundResultText').textContent=timedOut?`${index+1}번 미션 · 시간 종료로 실패`:`${index+1}번 미션 · ${success?'성공':'실패'}`;
+    showScreen('between');
+  }
+  function next(){
+    index++;
+    if(index>=4){showResults();return;}
+    showScreen('game'); loadQuestion();
+  }
+  function showResults(){
+    clearClock();
+    const count=outcomes.filter(x=>x.success).length;
+    const points=count===4?2:(count>=2?1:0);
+    $('finalScore').textContent=points+'점';
+    $('successCount').textContent=`4문제 중 ${count}문제 성공 · ${4-count}문제 실패`;
+    $('finalMessage').textContent=points===2?'분자 구조 마스터!':points===1?'좋은 도전이었어요!':'다음 도전을 기다릴게요!';
+    $('breakdown').innerHTML=outcomes.map((o,i)=>`<div class="result-row"><span class="r">${i+1}번</span><span>${o.question.name} <small style="opacity:.75">(${o.question.plain})</small></span><strong class="${o.success?'tag-ok':'tag-no'}">${o.success?'성공':'실패'}</strong></div>`).join('');
+    showScreen('result');
+  }
+  $('startBtn').addEventListener('click',startGame);
+  $('successBtn').addEventListener('click',()=>judge(true));
+  $('failBtn').addEventListener('click',()=>judge(false));
+  $('nextBtn').addEventListener('click',next);
+  $('restartBtn').addEventListener('click',startGame);
+  $('fullscreenBtn').addEventListener('click',async()=>{try{if(!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen();}catch(e){$('status').textContent='전체 화면은 브라우저 메뉴에서 켜주세요.';}});
+  document.addEventListener('keydown',e=>{
+    if(!$('game').classList.contains('active')) return;
+    if(e.key==='1'||e.key.toLowerCase()==='s') judge(true);
+    if(e.key==='2'||e.key.toLowerCase()==='f') judge(false);
+  });
+})();
+</script>
+<script src="/games/bridge.js" data-game="3"></script>
+</body>
+</html>
